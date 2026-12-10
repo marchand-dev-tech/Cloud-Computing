@@ -30,7 +30,7 @@ jobs:
             -t trivy-demo:${{ matrix.version }} .
 
       - name: Trivy vulnerability report
-        uses: aquasecurity/trivy-action@0.33.1
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: trivy-demo:${{ matrix.version }}
           scan-type: image
@@ -47,7 +47,7 @@ jobs:
           path: report-${{ matrix.version }}.txt
 
       - name: Security Gate
-        uses: aquasecurity/trivy-action@0.33.1
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: trivy-demo:${{ matrix.version }}
           scan-type: image
